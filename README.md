@@ -20,6 +20,8 @@ Local PostgreSQL 18 with pgvector (`datacraze` on port 5433, `zrozumsql` on port
 cd docker && docker compose up -d
 ```
 
+The scripts write dates day first (`'20/11/2019'`), as in the videos. The `zrozumsql` container is set up for that; on another server run `SET datestyle = 'ISO, DMY';` first. Details in [`docker/README.md`](docker/README.md#dates-in-the-course-scripts).
+
 ## Pre-commit
 
 ```bash
