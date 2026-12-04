@@ -1,7 +1,7 @@
 
 -- POZIOMY IZOLACJI
 
-https://edu.datacraze.pl/zrozum-sql/modul-2-wprowadzenie-do-baz-danych/lekcja-14-typy-izolacji/ 
+https://edu.datacraze.pl/zrozum-sql/modul-2-wprowadzenie-do-baz-danych/lekcja-14-typy-izolacji/
 https://edu.datacraze.pl/zrozum-sql/modul-2-wprowadzenie-do-baz-danych/lekcja-14-typy-izolacji/?bpmj_eddpc_url=y04EV5FYAZzmHA2jM2XW0m1TMZC6CPpUegat2QEQP5PCSRGOhTWBndlJ6RZY44SITga9EDJ490FDPZbxK6cg0NZpG8JWCJ2fLjAWWFgl1UU1AyRKtnwcu4BfeiyDSLx7EhCF%2BDZO%2FiYpMfMZ%2BnDgmoN%2FHzzLk1KbMTpsWVdP2TCICVu4YFoWw2CfTSj%2BnHhM
 
 SET TRANSACTION transaction_mode [, ...]
@@ -21,14 +21,14 @@ CREATE TABLE products (
 );
 
 INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 1', 'PRD1', 100.25, '11/21/2019'),
+ 	 VALUES ('Product 1', 'PRD1', 100.25, '2019-11-21'),
  	 		('Product 2', 'PRD2', 12.25, '1/11/2019'),
  	 		('Product 3', 'PRD3', 25.25, '2/11/2019'),
  	 		('Product 4', 'PRD4', 68.25, '3/11/2019')
 ;
 
 -- READ COMMITTED
-    -- sesion1 
+    -- sesion1
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 SELECT * FROM products;
@@ -43,8 +43,8 @@ SELECT * FROM products;
 UPDATE products SET product_code = 'PRD-1' WHERE product_code = 'PRD1';
 
 
--- REPEATABLE READ 
-    -- sesion1 
+-- REPEATABLE READ
+    -- sesion1
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 SELECT * FROM products;
@@ -60,8 +60,8 @@ UPDATE products SET product_code = 'PRD-1' WHERE product_code = 'PRD1';
 
 select * from products where product_code = 'PRD1';
 
--- SERIALIZABLE 
-    -- sesion1 
+-- SERIALIZABLE
+    -- sesion1
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 SELECT * FROM products;
@@ -81,30 +81,30 @@ select * from products where product_code = 'PRD1';
 -- READ COMMITTED
     -- s1
     INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 5', 'PRD5', 99, '11/21/2022');
+ 	 VALUES ('Product 5', 'PRD5', 99, '2022-11-21');
 
     -- s2
     select count(*) from products;
 
--- REPEATABLE READ 
+-- REPEATABLE READ
     -- s1
     INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 5', 'PRD5', 99, '11/21/2022');
+ 	 VALUES ('Product 5', 'PRD5', 99, '2022-11-21');
 
     -- s2
     select count(*) from products;
     INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 5', 'PRD5', 99, '11/21/2022');
-     
+ 	 VALUES ('Product 5', 'PRD5', 99, '2022-11-21');
+
 -- SERIALIZABLE
     -- s1
     INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 5', 'PRD5', 99, '11/21/2022');
+ 	 VALUES ('Product 5', 'PRD5', 99, '2022-11-21');
 
     -- s2
     select count(*) from products;
     INSERT INTO products (product_name, product_code, product_quantity, manufactured_date)
- 	 VALUES ('Product 5', 'PRD5', 99, '11/21/2022');
+ 	 VALUES ('Product 5', 'PRD5', 99, '2022-11-21');
 
 -- INDEKSY - kiedy nie stosowac
 

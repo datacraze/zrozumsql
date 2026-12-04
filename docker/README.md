@@ -34,6 +34,21 @@ docker exec -it zrozumsql psql -U postgres
 
 The `vector` and `pgcrypto` extensions are created in `postgres` and in `template1`, so every new database gets them as well.
 
+## Dates in the course scripts
+
+The course scripts write dates day first, as in the videos: `'20/11/2019'` is 20 November 2019. PostgreSQL reads such dates by its `DateStyle` setting, and the default (`ISO, MDY`) reads them month first: `'20/11/2019'` fails and `'1/11/2019'` silently becomes 11 January. The `zrozumsql` container starts with `datestyle=ISO, DMY`, so the scripts load the dates shown in the lessons:
+
+```sql
+SHOW datestyle;   -- ISO, DMY
+```
+
+If your `zrozumsql` container was created before this setting, run `docker compose up -d zrozumsql` once to recreate it; the data volume stays. On any other server, set it for your session or for the database:
+
+```sql
+SET datestyle = 'ISO, DMY';                      -- this session
+ALTER DATABASE postgres SET datestyle = 'ISO, DMY';  -- new sessions in this database
+```
+
 ## Stop and reset
 
 ```bash
